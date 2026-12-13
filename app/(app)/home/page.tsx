@@ -409,7 +409,7 @@ export default function HomePage() {
             fontSize: 13, color: 'rgba(250,245,240,0.55)',
             lineHeight: 1.75, marginBottom: 28, maxWidth: '55ch',
           }}>
-            Desde ${(memberships[0]?.priceMonthly || 1490).toLocaleString('es-MX', { style: 'currency', currency: 'MXN', maximumFractionDigits: 0 })}/mes. Sesiones incluidas, descuentos en todos los tratamientos, prioridad de agenda.
+            Desde ${(memberships[0]?.priceMonthly || 1490).toLocaleString('es-MX')}/mes. Sesiones incluidas, descuentos en todos los tratamientos, prioridad de agenda.
           </p>
           <Link
             href="/membresia"

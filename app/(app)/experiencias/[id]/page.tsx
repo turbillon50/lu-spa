@@ -3,6 +3,8 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { packages, getPackage } from '../../../data/packages'
 
+export const dynamicParams = false
+
 export function generateStaticParams() {
   return packages.map((p) => ({ id: p.id }))
 }
@@ -11,7 +13,7 @@ export function generateMetadata({ params }: { params: { id: string } }): Metada
   const pkg = getPackage(params.id)
   if (!pkg) return { title: 'Experiencia no encontrada' }
   return {
-    title: pkg.name,
+    title: { absolute: `${pkg.name} · Lucienne Beauty Spa` },
     description: pkg.description,
     alternates: { canonical: `/experiencias/${pkg.id}` },
     openGraph: { title: `${pkg.name} · Lucienne Beauty Spa`, description: pkg.tagline, images: [pkg.image] },

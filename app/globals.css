@@ -349,3 +349,6 @@
 @media (min-width: 900px) {
   .contacto-grid { grid-template-columns: repeat(3, 1fr) !important; }
 }
+
+/* Barrido dic-2026: números rectos (Cormorant usa números de estilo antiguo) */
+body { font-variant-numeric: lining-nums; }
