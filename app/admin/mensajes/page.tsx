@@ -72,7 +72,7 @@ export default function AdminMensajesPage() {
   const activa = conversaciones?.find((c) => c.id === activaId)
 
   return (
-    <div style={{ display: 'flex', height: 'calc(100dvh - 0px)', maxHeight: 'calc(100dvh - 0px)' }}>
+    <div style={{ display: 'flex', height: 'calc(100dvh - 150px)', minHeight: 440 }}>
       {/* Lista de conversaciones */}
       <div
         className={activaId !== null ? 'hidden lg:flex' : 'flex'}
@@ -82,16 +82,16 @@ export default function AdminMensajesPage() {
         }}
       >
         <div style={{ padding: '20px 20px 12px' }}>
-          <p style={{ fontFamily: 'var(--font-cormorant)', fontSize: 24, color: '#FEFCF8', fontWeight: 400 }}>Mensajes</p>
-          <p style={{ fontFamily: 'var(--font-montserrat)', fontSize: 11, color: 'rgba(201,160,140,0.6)', marginTop: 2 }}>
+          <p style={{ fontFamily: 'var(--font-cormorant)', fontSize: 24, color: 'var(--admin-text)', fontWeight: 400 }}>Mensajes</p>
+          <p style={{ fontFamily: 'var(--font-montserrat)', fontSize: 11, color: 'var(--admin-muted)', marginTop: 2 }}>
             {conversaciones?.length ?? 0} conversaciones
           </p>
         </div>
         {conversaciones === null && (
-          <p style={{ padding: 20, fontFamily: 'var(--font-montserrat)', fontSize: 12, color: 'rgba(250,245,240,0.4)' }}>Cargando...</p>
+          <p style={{ padding: 20, fontFamily: 'var(--font-montserrat)', fontSize: 12, color: 'var(--admin-muted)' }}>Cargando...</p>
         )}
         {conversaciones?.length === 0 && (
-          <p style={{ padding: 20, fontFamily: 'var(--font-montserrat)', fontSize: 12, color: 'rgba(250,245,240,0.4)' }}>
+          <p style={{ padding: 20, fontFamily: 'var(--font-montserrat)', fontSize: 12, color: 'var(--admin-muted)' }}>
             Aún no hay mensajes de clientas.
           </p>
         )}
@@ -116,12 +116,12 @@ export default function AdminMensajesPage() {
             <div style={{ flex: 1, minWidth: 0 }}>
               <p style={{
                 fontFamily: 'var(--font-montserrat)', fontSize: 13, fontWeight: c.no_leidos > 0 ? 700 : 500,
-                color: '#FEFCF8', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
+                color: 'var(--admin-text)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
               }}>
                 {c.nombre || 'Clienta'} {c.apellido || ''}
               </p>
               <p style={{
-                fontFamily: 'var(--font-montserrat)', fontSize: 11, color: 'rgba(250,245,240,0.45)',
+                fontFamily: 'var(--font-montserrat)', fontSize: 11, color: 'var(--admin-muted)',
                 whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
               }}>
                 {c.ultimo_texto || 'Sin mensajes'}
@@ -129,7 +129,7 @@ export default function AdminMensajesPage() {
             </div>
             {c.no_leidos > 0 && (
               <span style={{
-                background: '#E07560', color: '#FEFCF8', borderRadius: '50%',
+                background: '#A95843', color: '#FEFCF8', borderRadius: '50%',
                 width: 20, height: 20, display: 'flex', alignItems: 'center', justifyContent: 'center',
                 fontSize: 10, fontFamily: 'var(--font-montserrat)', fontWeight: 700, flexShrink: 0,
               }}>
@@ -147,7 +147,7 @@ export default function AdminMensajesPage() {
       >
         {activaId === null ? (
           <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <p style={{ fontFamily: 'var(--font-montserrat)', fontSize: 13, color: 'rgba(250,245,240,0.35)' }}>
+            <p style={{ fontFamily: 'var(--font-montserrat)', fontSize: 13, color: 'var(--admin-muted)' }}>
               Elige una conversación
             </p>
           </div>
@@ -157,14 +157,14 @@ export default function AdminMensajesPage() {
               padding: '16px 20px', borderBottom: '1px solid rgba(201,160,140,0.12)',
               display: 'flex', alignItems: 'center', gap: 10,
             }}>
-              <button className="lg:hidden" onClick={() => setActivaId(null)} style={{ background: 'none', border: 'none', color: '#FEFCF8', cursor: 'pointer', display: 'flex' }}>
+              <button className="lg:hidden" onClick={() => setActivaId(null)} style={{ background: 'none', border: 'none', color: 'var(--admin-text)', cursor: 'pointer', display: 'flex' }}>
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M15 18l-6-6 6-6"/></svg>
               </button>
               <div>
-                <p style={{ fontFamily: 'var(--font-cormorant)', fontSize: 18, color: '#FEFCF8' }}>
+                <p style={{ fontFamily: 'var(--font-cormorant)', fontSize: 18, color: 'var(--admin-text)' }}>
                   {activa?.nombre || 'Clienta'} {activa?.apellido || ''}
                 </p>
-                <p style={{ fontFamily: 'var(--font-montserrat)', fontSize: 10, color: 'rgba(201,160,140,0.6)' }}>{activa?.email}</p>
+                <p style={{ fontFamily: 'var(--font-montserrat)', fontSize: 12, color: 'var(--admin-muted)' }}>{activa?.email}</p>
               </div>
             </div>
 
@@ -173,11 +173,11 @@ export default function AdminMensajesPage() {
                 <div key={m.id} style={{ display: 'flex', justifyContent: m.remitente === 'admin' ? 'flex-end' : 'flex-start' }}>
                   <div style={{
                     maxWidth: '70%', padding: '10px 14px', borderRadius: 16,
-                    background: m.remitente === 'admin' ? '#E07560' : 'rgba(255,255,255,0.06)',
+                    background: m.remitente === 'admin' ? '#A95843' : 'var(--admin-accent-soft)',
                     border: m.remitente === 'cliente' ? '1px solid rgba(201,160,140,0.2)' : 'none',
                   }}>
-                    <p style={{ fontFamily: 'var(--font-montserrat)', fontSize: 13, color: '#FEFCF8', whiteSpace: 'pre-wrap' }}>{m.texto}</p>
-                    <p style={{ fontFamily: 'var(--font-montserrat)', fontSize: 9, color: 'rgba(254,252,248,0.55)', marginTop: 3, textAlign: 'right' }}>{fmtHora(m.created_at)}</p>
+                    <p style={{ fontFamily: 'var(--font-montserrat)', fontSize: 13, color: m.remitente === 'admin' ? '#FFFFFF' : 'var(--admin-text)', whiteSpace: 'pre-wrap' }}>{m.texto}</p>
+                    <p style={{ fontFamily: 'var(--font-montserrat)', fontSize: 11, color: m.remitente === 'admin' ? 'rgba(255,255,255,0.82)' : 'var(--admin-muted)', marginTop: 3, textAlign: 'right' }}>{fmtHora(m.created_at)}</p>
                   </div>
                 </div>
               ))}
@@ -192,8 +192,8 @@ export default function AdminMensajesPage() {
                 placeholder="Responder..."
                 style={{
                   flex: 1, padding: '11px 16px', borderRadius: 20, border: '1px solid rgba(201,160,140,0.25)',
-                  background: 'rgba(255,255,255,0.04)', color: '#FEFCF8', fontFamily: 'var(--font-montserrat)',
-                  fontSize: 13, outline: 'none',
+                  background: 'transparent', color: 'var(--admin-text)', fontFamily: 'var(--font-montserrat)',
+                  fontSize: 16, outline: 'none',
                 }}
               />
               <button
@@ -201,7 +201,7 @@ export default function AdminMensajesPage() {
                 disabled={!texto.trim() || enviando}
                 style={{
                   padding: '0 20px', borderRadius: 20, border: 'none',
-                  background: texto.trim() ? '#E07560' : 'rgba(224,117,96,0.4)',
+                  background: texto.trim() ? '#A95843' : 'rgba(169,88,67,0.45)',
                   color: '#FEFCF8', fontFamily: 'var(--font-montserrat)', fontSize: 12,
                   fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase',
                   cursor: texto.trim() ? 'pointer' : 'not-allowed',

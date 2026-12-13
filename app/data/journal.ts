@@ -90,7 +90,7 @@ export const journalArticles: JournalArticle[] = [
     category: 'Lifestyle',
     readTime: 3,
     date: '15 de julio, 2026',
-    image: '/img/gift.jpg',
+    image: '/img/conocenos.jpg',
     excerpt:
       'Los objetos acumulan polvo. Las experiencias acumulan significado.',
     body: [

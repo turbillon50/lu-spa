@@ -1,5 +1,5 @@
 'use client'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useSiteContent } from '../../components/SiteContentProvider'
 
@@ -14,12 +14,6 @@ const experienceFallbacks = [
 
 const amounts = [1000, 1500, 2000, 2500, 3000, 5000]
 
-function generateCode() {
-  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ0123456789'
-  return 'LUC-' + Array.from({ length: 4 }, () => chars[Math.floor(Math.random() * chars.length)]).join('') +
-    '-' + Array.from({ length: 4 }, () => chars[Math.floor(Math.random() * chars.length)]).join('')
-}
-
 export default function GiftCardsPage() {
   const { treatments } = useSiteContent()
   const experiences = experienceFallbacks.map((fallback) => {
@@ -31,7 +25,14 @@ export default function GiftCardsPage() {
   const [selectedAmount, setSelectedAmount] = useState(2000)
   const [form, setForm] = useState({ para: '', de: '', mensaje: '', fecha: '' })
   const [confirmed, setConfirmed] = useState(false)
-  const [code] = useState(generateCode)
+  const code = 'Código al comprarla'
+
+  // Llega preseleccionada desde una experiencia (?pkg=para-dos)
+  useEffect(() => {
+    const pkg = new URLSearchParams(window.location.search).get('pkg')
+    if (pkg && experiences.some((e) => e.id === pkg)) { setMode('experience'); setSelectedExpId(pkg) }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   const update = (k: keyof typeof form, v: string) => setForm((f) => ({ ...f, [k]: v }))
   const selectedExp = experiences.find((item) => item.id === selectedExpId) || experiences[0]
@@ -41,13 +42,19 @@ export default function GiftCardsPage() {
   if (confirmed) {
     return (
       <div style={{ background: 'var(--ivory)', minHeight: '80dvh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '40px 24px' }}>
-        <GiftCardPreview name={name} para={form.para || 'A quien la reciba'} de={form.de || 'Con cariño'} mensaje={form.mensaje} value={value} code={code} fecha={form.fecha} />
-        <div style={{ marginTop: 32, width: '100%', maxWidth: 380 }}>
-          <p style={{ fontFamily: 'var(--font-montserrat)', fontSize: 12, color: 'var(--taupe)', textAlign: 'center', marginBottom: 20 }}>
-            Código único generado. La tarjeta puede compartirse por mensaje o imprimirse.
+        <div style={{ width: '100%', maxWidth: 400 }}>
+          <GiftCardPreview name={name} para={form.para || 'A quien la reciba'} de={form.de || 'Con cariño'} mensaje={form.mensaje} value={value} code={code} fecha={form.fecha} />
+        </div>
+        <div style={{ marginTop: 28, width: '100%', maxWidth: 400, textAlign: 'center' }}>
+          <h1 style={{ fontFamily: 'var(--font-cormorant)', fontSize: 28, color: 'var(--espresso)', fontWeight: 400, marginBottom: 10 }}>Así se verá tu regalo</h1>
+          <p style={{ fontFamily: 'var(--font-montserrat)', fontSize: 14, color: 'var(--cocoa)', lineHeight: 1.65, marginBottom: 22 }}>
+            Todavía no se puede comprar en línea. Pregunta por esta tarjeta de regalo en el spa y te la preparamos con estos datos.
           </p>
-          <button onClick={() => setConfirmed(false)} style={{ width: '100%', background: '#E07560', color: '#FEFCF8', padding: '14px', borderRadius: 22, border: 'none', fontFamily: 'var(--font-montserrat)', fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', fontWeight: 600, cursor: 'pointer' }}>
-            Crear otra gift card
+          <Link href="/contacto" style={{ display: 'block', background: 'var(--espresso)', color: '#FEFCF8', padding: '15px', borderRadius: 24, textDecoration: 'none', fontFamily: 'var(--font-montserrat)', fontSize: 13, letterSpacing: '0.08em', textTransform: 'uppercase', fontWeight: 600, marginBottom: 10 }}>
+            Ver cómo llegar al spa
+          </Link>
+          <button onClick={() => setConfirmed(false)} style={{ width: '100%', minHeight: 48, background: 'transparent', color: 'var(--espresso)', padding: '13px', borderRadius: 24, border: '1px solid rgba(44,31,23,0.25)', fontFamily: 'var(--font-montserrat)', fontSize: 13, cursor: 'pointer' }}>
+            Cambiar el diseño
           </button>
         </div>
       </div>
@@ -59,7 +66,7 @@ export default function GiftCardsPage() {
 
       {/* Header */}
       <div style={{ position: 'relative', height: 220, background: '#EFE1D9', overflow: 'hidden' }}>
-        <img src="/img/gift.jpg" alt="Gift Cards Lucienne" loading="eager"
+        <img src="/img/relajate-1.jpg" alt="" loading="eager"
           style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
         <div style={{ position: 'absolute', inset: 0, background: 'rgba(26,18,9,0.5)' }} />
         <div style={{ position: 'absolute', bottom: 22, left: 24, right: 24 }}>
@@ -84,13 +91,13 @@ export default function GiftCardsPage() {
         {/* Experience or Amount */}
         {mode === 'experience' ? (
           <div style={{ marginBottom: 24 }}>
-            <p style={{ fontFamily: 'var(--font-montserrat)', fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--taupe)', fontWeight: 500, marginBottom: 10 }}>¿Qué experiencia vas a regalar?</p>
+            <p style={{ fontFamily: 'var(--font-montserrat)', fontSize: 12, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--cocoa)', fontWeight: 500, marginBottom: 10 }}>¿Qué experiencia vas a regalar?</p>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
               {experiences.map((exp) => (
                 <button key={exp.id} onClick={() => setSelectedExpId(exp.id)} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '14px 16px', borderRadius: 13, border: `1px solid ${selectedExp.id === exp.id ? 'rgba(201,160,140,0.5)' : 'rgba(201,160,140,0.12)'}`, background: selectedExp.id === exp.id ? 'rgba(201,160,140,0.08)' : 'transparent', cursor: 'pointer', width: '100%', textAlign: 'left' }}>
                   <div>
                     <p style={{ fontFamily: 'var(--font-cormorant)', fontSize: 17, color: 'var(--espresso)', fontWeight: 500 }}>{exp.name}</p>
-                    <p style={{ fontFamily: 'var(--font-montserrat)', fontSize: 11, color: 'var(--taupe)' }}>{exp.duration}</p>
+                    <p style={{ fontFamily: 'var(--font-montserrat)', fontSize: 13, color: 'var(--cocoa)' }}>{exp.duration}</p>
                   </div>
                   <p style={{ fontFamily: 'var(--font-cormorant)', fontSize: 18, color: 'var(--espresso)', fontVariantNumeric: 'tabular-nums', fontWeight: 600 }}>${exp.price.toLocaleString('es-MX')}</p>
                 </button>
@@ -99,7 +106,7 @@ export default function GiftCardsPage() {
           </div>
         ) : (
           <div style={{ marginBottom: 24 }}>
-            <p style={{ fontFamily: 'var(--font-montserrat)', fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--taupe)', fontWeight: 500, marginBottom: 10 }}>¿Cuánto quieres regalar?</p>
+            <p style={{ fontFamily: 'var(--font-montserrat)', fontSize: 12, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--cocoa)', fontWeight: 500, marginBottom: 10 }}>¿Cuánto quieres regalar?</p>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8 }}>
               {amounts.map((a) => (
                 <button key={a} onClick={() => setSelectedAmount(a)} style={{ padding: '14px 8px', borderRadius: 12, border: `1px solid ${selectedAmount === a ? 'rgba(201,160,140,0.5)' : 'rgba(201,160,140,0.15)'}`, background: selectedAmount === a ? 'rgba(201,160,140,0.1)' : 'transparent', cursor: 'pointer', fontFamily: 'var(--font-cormorant)', fontSize: 18, color: 'var(--espresso)', fontVariantNumeric: 'tabular-nums', fontWeight: selectedAmount === a ? 600 : 400 }}>
@@ -115,47 +122,48 @@ export default function GiftCardsPage() {
           {[{ key: 'para' as const, label: 'Para (nombre)', placeholder: 'Nombre de quien la recibirá' },
             { key: 'de' as const, label: 'De', placeholder: 'Tu nombre o apodo' },
             { key: 'mensaje' as const, label: 'Mensaje personal', placeholder: 'Un mensaje de tu corazón…' },
-            { key: 'fecha' as const, label: 'Entregar el (opcional)', placeholder: 'dd/mm/aaaa' },
+            { key: 'fecha' as const, label: 'Fecha para entregarla (opcional)', placeholder: '' },
           ].map((field) => (
-            <div key={field.key}>
-              <p style={{ fontFamily: 'var(--font-montserrat)', fontSize: 10, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--taupe)', fontWeight: 500, marginBottom: 6 }}>{field.label}</p>
+            <label key={field.key} style={{ display: 'block' }}>
+              <span style={{ display: 'block', fontFamily: 'var(--font-montserrat)', fontSize: 13, color: 'var(--espresso)', fontWeight: 500, marginBottom: 6 }}>{field.label}</span>
               {field.key === 'mensaje' ? (
                 <textarea
                   value={form[field.key]}
                   onChange={(e) => update(field.key, e.target.value)}
                   placeholder={field.placeholder}
                   rows={3}
-                  style={{ width: '100%', padding: '12px 14px', borderRadius: 12, border: '1px solid rgba(201,160,140,0.2)', background: 'rgba(237,230,217,0.3)', fontFamily: 'var(--font-montserrat)', fontSize: 13, color: 'var(--espresso)', outline: 'none', resize: 'none', boxSizing: 'border-box' }}
+                  style={{ width: '100%', padding: '12px 14px', borderRadius: 12, border: '1px solid rgba(140,122,107,0.35)', background: '#FFFDF9', fontFamily: 'var(--font-montserrat)', fontSize: 16, color: 'var(--espresso)', resize: 'none', boxSizing: 'border-box' }}
                 />
               ) : (
                 <input
+                  type={field.key === 'fecha' ? 'date' : 'text'}
                   value={form[field.key]}
                   onChange={(e) => update(field.key, e.target.value)}
                   placeholder={field.placeholder}
-                  style={{ width: '100%', padding: '12px 14px', borderRadius: 12, border: '1px solid rgba(201,160,140,0.2)', background: 'rgba(237,230,217,0.3)', fontFamily: 'var(--font-montserrat)', fontSize: 13, color: 'var(--espresso)', outline: 'none', boxSizing: 'border-box' }}
+                  style={{ width: '100%', padding: '12px 14px', borderRadius: 12, border: '1px solid rgba(140,122,107,0.35)', background: '#FFFDF9', fontFamily: 'var(--font-montserrat)', fontSize: 16, color: 'var(--espresso)', boxSizing: 'border-box' }}
                 />
               )}
-            </div>
+            </label>
           ))}
         </div>
 
         {/* Live Preview - only shown in single col (mobile) */}
         <div className="gift-preview-col-mobile" style={{ marginBottom: 24 }}>
-          <p style={{ fontFamily: 'var(--font-montserrat)', fontSize: 10, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--taupe)', fontWeight: 500, marginBottom: 12 }}>Vista previa en vivo</p>
+          <p style={{ fontFamily: 'var(--font-montserrat)', fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--cocoa)', fontWeight: 500, marginBottom: 12 }}>Vista previa en vivo</p>
           <GiftCardPreview name={name} para={form.para || 'A quien la reciba'} de={form.de || 'Con cariño'} mensaje={form.mensaje} value={value} code={code} fecha={form.fecha} />
         </div>
 
         <button onClick={() => setConfirmed(true)} style={{ width: '100%', background: '#E07560', color: '#FEFCF8', padding: '16px', borderRadius: 24, border: 'none', fontFamily: 'var(--font-montserrat)', fontSize: 13, letterSpacing: '0.1em', textTransform: 'uppercase', fontWeight: 600, cursor: 'pointer' }}>
-          Confirmar y generar gift card
+          Ver mi tarjeta de regalo
         </button>
       </div>{/* end left col */}
 
       {/* Right: live preview - desktop sticky col */}
       <div className="gift-preview-col" style={{ display: 'none', paddingTop: 8 }}>
-        <p style={{ fontFamily: 'var(--font-montserrat)', fontSize: 10, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--taupe)', fontWeight: 500, marginBottom: 12 }}>Vista previa en vivo</p>
+        <p style={{ fontFamily: 'var(--font-montserrat)', fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--cocoa)', fontWeight: 500, marginBottom: 12 }}>Vista previa en vivo</p>
         <GiftCardPreview name={name} para={form.para || 'A quien la reciba'} de={form.de || 'Con cariño'} mensaje={form.mensaje} value={value} code={code} fecha={form.fecha} />
-        <p style={{ fontFamily: 'var(--font-montserrat)', fontSize: 11, color: 'var(--taupe)', marginTop: 16, lineHeight: 1.6 }}>
-          La tarjeta puede compartirse por mensaje o imprimirse. El código es único e irrepetible.
+        <p style={{ fontFamily: 'var(--font-montserrat)', fontSize: 13, color: 'var(--cocoa)', marginTop: 16, lineHeight: 1.6 }}>
+          La compra en línea todavía no está activa. Esta vista previa te ayuda a elegir tu regalo.
         </p>
       </div>
       </div>{/* end gift-2col */}
@@ -184,7 +192,7 @@ function GiftCardPreview({ name, para, de, mensaje, value, code, fecha }: {
         <div>
           <p style={{ fontFamily: 'var(--font-montserrat)', fontSize: 9, color: 'rgba(250,245,240,0.4)', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 2 }}>Para · De</p>
           <p style={{ fontFamily: 'var(--font-montserrat)', fontSize: 12, color: 'rgba(250,245,240,0.7)' }}>{para} · {de}</p>
-          {fecha && <p style={{ fontFamily: 'var(--font-montserrat)', fontSize: 10, color: 'rgba(201,160,140,0.5)', marginTop: 2 }}>{fecha}</p>}
+          {fecha && <p style={{ fontFamily: 'var(--font-montserrat)', fontSize: 11, color: 'rgba(224,200,186,0.85)', marginTop: 2 }}>{new Date(`${fecha}T12:00:00`).toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' })}</p>}
         </div>
         <div style={{ textAlign: 'right' }}>
           <p style={{ fontFamily: 'var(--font-cormorant)', fontSize: 28, color: '#C9A08C', fontVariantNumeric: 'tabular-nums', lineHeight: 1 }}>${value.toLocaleString('es-MX')}</p>

@@ -338,3 +338,14 @@
   /* Journal grid */
   .journal-grid { display: grid !important; grid-template-columns: repeat(2, 1fr) !important; gap: 28px !important; padding: 0 80px 60px !important; }
 }
+
+/* Detalle de experiencia (barrido 13-dic) */
+@media (min-width: 900px) {
+  .pkg-hero { border-radius: 0 0 24px 24px; }
+  .pkg-body { grid-template-columns: 1.6fr 1fr !important; gap: 48px !important; padding-top: 40px !important; }
+  .pkg-others { grid-template-columns: repeat(3, 1fr) !important; }
+  .reservar-picker { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 900px) {
+  .contacto-grid { grid-template-columns: repeat(3, 1fr) !important; }
+}

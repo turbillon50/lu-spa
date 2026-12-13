@@ -138,7 +138,7 @@ export default function AdminShell({ children }: { children: ReactNode }) {
           <div className="admin-topbar__left">
             <button type="button" className="admin-icon-button admin-mobile-menu" onClick={() => setDrawerOpen(true)} aria-label="Abrir menú"><span/><span/><span/></button>
             <button type="button" className="admin-icon-button admin-collapse" onClick={toggleCollapsed} aria-label={collapsed ? 'Expandir navegación' : 'Contraer navegación'}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d={collapsed ? 'M9 18l6-6-6-6' : 'M15 18l-6-6 6-6'}/></svg></button>
-            <div><p className="admin-topbar__title">Centro operativo</p><p className="admin-topbar__date">{new Intl.DateTimeFormat('es-MX', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'America/Mexico_City' }).format(new Date())}</p></div>
+            <div><p className="admin-topbar__title">Centro operativo</p><p className="admin-topbar__date" suppressHydrationWarning>{new Intl.DateTimeFormat('es-MX', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'America/Mexico_City' }).format(new Date())}</p></div>
           </div>
           <div className="admin-topbar__actions">
             <button type="button" className="admin-icon-button" onClick={toggleTheme} aria-label={theme === 'dark' ? 'Activar modo claro' : 'Activar modo oscuro'} title={theme === 'dark' ? 'Modo claro' : 'Modo oscuro'}>

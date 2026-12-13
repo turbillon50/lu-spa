@@ -4,6 +4,7 @@ import { cookies } from 'next/headers'
 import { revalidatePath } from 'next/cache'
 import { ADMIN_COOKIE, verifyAdminSession } from '../lib/admin-auth'
 import { sql } from '../lib/db'
+import { cleanContact } from '../lib/spa-info'
 
 async function requireAdmin() {
   if (!await verifyAdminSession(cookies().get(ADMIN_COOKIE)?.value)) throw new Error('No autorizado')
@@ -181,6 +182,29 @@ export async function saveConfig(form: FormData) {
   `
   await audit('actualizar', 'configuracion', 'horario')
   revalidatePath('/admin/configuracion')
+  revalidatePath('/contacto')
+  revalidatePath('/', 'layout')
+}
+
+export async function saveContact(form: FormData) {
+  await requireAdmin()
+  const contact = cleanContact({
+    telefono: value(form, 'telefono'),
+    whatsapp: value(form, 'whatsapp'),
+    email: value(form, 'email'),
+    instagram: value(form, 'instagram'),
+    direccion: value(form, 'direccion'),
+    mapa: value(form, 'mapa'),
+  })
+  await sql`
+    INSERT INTO spa_config (clave, valor, updated_at)
+    VALUES ('contacto', ${JSON.stringify(contact)}::jsonb, now())
+    ON CONFLICT (clave) DO UPDATE SET valor=excluded.valor, updated_at=now()
+  `
+  await audit('actualizar', 'configuracion', 'contacto')
+  revalidatePath('/admin/configuracion')
+  revalidatePath('/contacto')
+  revalidatePath('/', 'layout')
 }
 
 export async function createMembershipPlan(form: FormData) {

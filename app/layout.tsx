@@ -27,7 +27,8 @@ const pinyon = Pinyon_Script({
 })
 
 export const metadata: Metadata = {
-  title: { default: 'Lucienne Beauty Spa', template: '%s · Lucienne' },
+  metadataBase: new URL('https://luciennespa.beauty'),
+  title: { default: 'Lucienne Beauty Spa · Spa boutique en Paseos del Pedregal, CDMX', template: '%s · Lucienne Beauty Spa' },
   description:
     'Spa boutique premium en Paseos del Pedregal, CDMX. Experiencias de bienestar que transforman cuerpo y mente.',
   manifest: '/manifest.json',
@@ -38,7 +39,10 @@ export const metadata: Metadata = {
     title: 'Lucienne',
   },
   icons: {
-    icon: [{ url: '/icon-192.png', sizes: '192x192', type: 'image/png' }],
+    icon: [
+      { url: '/favicon.ico', sizes: '32x32' },
+      { url: '/icon-192.png', sizes: '192x192', type: 'image/png' },
+    ],
     apple: [{ url: '/apple-icon.png', sizes: '180x180', type: 'image/png' }],
   },
   formatDetection: { telephone: false },
@@ -48,15 +52,16 @@ export const metadata: Metadata = {
     siteName: 'Lucienne Beauty Spa',
     locale: 'es_MX',
     type: 'website',
+    url: '/',
+    images: [{ url: '/og.jpg', width: 1200, height: 630, alt: 'Lucienne Beauty Spa' }],
   },
+  twitter: { card: 'summary_large_image' },
 }
 
 export const viewport: Viewport = {
   themeColor: '#C9A08C',
   width: 'device-width',
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
   viewportFit: 'cover',
 }
 

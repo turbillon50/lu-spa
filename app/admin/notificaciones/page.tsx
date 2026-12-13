@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { getAdminNotifications } from '../../lib/admin-data'
 import { createNotification, updateNotificationStatus } from '../actions'
-import { Badge, Card, EmptyState, PageHeader } from '../_components/AdminUI'
+import { Badge, Card, EmptyState, PageHeader, plural } from '../_components/AdminUI'
 
 export const dynamic = 'force-dynamic'
 
@@ -10,7 +10,7 @@ export default async function NotificationsAdminPage() {
   return <div className="admin-page">
     <PageHeader eyebrow="Comunicación" title="Notificaciones" description="Publica avisos, promociones y recordatorios en el centro de notificaciones de la PWA." actions={<Link className="admin-secondary-button" href="/notifications">Ver en PWA</Link>}/>
     <div className="admin-grid admin-grid--main">
-      <Card title="Historial" subtitle={`${notifications.length} comunicaciones`}>
+      <Card title="Historial" subtitle={`${plural(notifications.length, 'comunicación', 'comunicaciones')}`}>
         {notifications.length ? <div className="admin-list">{notifications.map((item) => <div className="admin-list-row admin-notification" key={item.id}><div className="admin-list-row__main"><strong>{item.titulo}</strong><span>{item.cuerpo}</span><time>{item.publicarAt ? new Intl.DateTimeFormat('es-MX',{ dateStyle:'medium', timeStyle:'short', timeZone:'America/Mexico_City' }).format(new Date(item.publicarAt)) : 'Sin fecha de publicación'} · {item.audiencia}</time></div><div className="admin-toolbar"><Badge status={item.estado}/><form action={updateNotificationStatus}><input type="hidden" name="id" value={item.id}/><select name="estado" defaultValue={item.estado}><option value="borrador">Borrador</option><option value="programada">Programada</option><option value="publicada">Publicada</option><option value="archivada">Archivar</option></select><button className="admin-secondary-button">Aplicar</button></form></div></div>)}</div> : <EmptyState title="Sin notificaciones" description="Crea la primera comunicación; no se envía nada hasta que elijas Publicada o Programada."/>}
       </Card>
       <Card title="Nueva notificación" subtitle="Vista segura antes de publicar">

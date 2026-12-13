@@ -16,7 +16,6 @@ const photos = [
   { src: '/img/parados.jpg', label: 'Suite para dos', cat: 'Parejas', wide: true },
   { src: '/img/hero-home.jpg', label: 'Bienvenida', cat: 'Espacios', wide: false },
   { src: '/img/membresia.jpg', label: 'Zona lounge', cat: 'Espacios', wide: false },
-  { src: '/img/gift.jpg', label: 'Gift cards', cat: 'Espacios', wide: false },
 ]
 
 export default function GaleriaPage() {

@@ -16,7 +16,7 @@ export default async function CanvasPage({ searchParams }: { searchParams: { pag
       <div className="admin-toolbar" style={{ marginBottom: 14 }}>{pages.map((page) => <Link key={page.id} href={`/admin/canvas?page=${page.slug}`} className={selected?.id === page.id ? 'admin-primary-button' : 'admin-secondary-button'}>{page.titulo}</Link>)}</div>
       {selected ? <div className="admin-cms-grid">
         <div className="admin-stack">
-          <Card title={selected.titulo} subtitle={`/${selected.slug} · ${selected.blocks.length} bloques`} action={<Badge status={selected.estado}/> }>
+          <Card title={selected.titulo} subtitle={`/${selected.slug} · ${selected.blocks.length} ${selected.blocks.length === 1 ? 'bloque' : 'bloques'}`} action={<Badge status={selected.estado}/> }>
             <form action={saveCmsPage} className="admin-form"><input type="hidden" name="id" value={selected.id}/><label>Título<input name="titulo" defaultValue={selected.titulo}/></label><label>Slug<input name="slug" defaultValue={selected.slug}/></label><label>Estado<select name="estado" defaultValue={selected.estado}><option value="borrador">Borrador</option><option value="publicada">Publicada</option><option value="archivada">Archivada</option></select></label><label>SEO title<input name="seoTitle" defaultValue={selected.seoTitle || ''}/></label><label>SEO descripción<textarea name="seoDescription" defaultValue={selected.seoDescription || ''}/></label><button className="admin-primary-button">Guardar página</button></form>
           </Card>
           <Card title="Bloques" subtitle="El orden se refleja al publicar">

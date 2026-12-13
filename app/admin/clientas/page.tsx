@@ -1,5 +1,5 @@
 import { updateClient } from '../actions'
-import { Badge, Card, EmptyState, formatMXN, PageHeader } from '../_components/AdminUI'
+import { Badge, Card, EmptyState, formatMXN, PageHeader, plural } from '../_components/AdminUI'
 import { getClients } from '../../lib/admin-data'
 
 export const dynamic = 'force-dynamic'
@@ -8,7 +8,7 @@ export default async function ClientsPage() {
   const clients = await getClients()
   return <div className="admin-page">
     <PageHeader eyebrow="CRM y expediente" title="Clientas" description="Historial, valor, membresía y notas privadas del equipo." />
-    <Card title="Directorio" subtitle={`${clients.length} registros reales`}>
+    <Card title="Directorio" subtitle={`${plural(clients.length, 'registro real', 'registros reales')}`}>
       {clients.length ? <div className="admin-table-wrap"><table className="admin-table"><thead><tr><th>Clienta</th><th>Contacto</th><th>Membresía</th><th>Visitas</th><th>Última visita</th><th>Valor</th><th>Expediente</th></tr></thead><tbody>{clients.map((client) => <tr key={client.id}>
         <td><strong>{client.nombre}</strong></td>
         <td>{client.email || client.telefono || 'Sin contacto'}</td>

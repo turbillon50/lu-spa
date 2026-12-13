@@ -39,20 +39,14 @@ const entryPaths = [
   { href: '/quiz', label: 'No sé qué necesito →' },
 ]
 
-const testimonials = [
-  { name: 'Valentina C.', role: 'Membresía Signature', text: 'Desde que empecé mi membresía, cambió mi manera de relacionarme con mi cuerpo. No es un lujo, es una necesidad.' },
-  { name: 'Gabriela T.', role: 'Membresía Privé', text: 'El HIFU cambió mi piel de una manera que no esperaba. Resultados reales, sin recuperación, sin drama.' },
-  { name: 'Ana Paula R.', role: 'Clienta frecuente', text: 'La experiencia para dos que reservé para mi aniversario fue perfecta. No teníamos nada que hacer más que estar ahí.' },
-  { name: 'Sofía M.', role: 'Clienta frecuente', text: 'Vengo con Lucienne desde que abrieron. El equipo te conoce, sabe qué necesitas antes de que lo pidas.' },
-]
 
 const instaImgs = [
   { img: '/img/relajate-1.jpg', alt: 'Masaje con piedras calientes' },
   { img: '/img/galeria-1.jpg', alt: 'Recepción del spa' },
   { img: '/img/renueva-scanner.jpg', alt: 'Facial Scanner' },
   { img: '/img/parados.jpg', alt: 'Suite para dos' },
-  { img: '/img/gift.jpg', alt: 'Gift card Lucienne' },
   { img: '/img/conocenos.jpg', alt: 'Espacio Lucienne' },
+  { img: '/img/transforma-2.jpg', alt: 'Cabina de tecnología estética' },
 ]
 
 /* Gold hairline separator */
@@ -82,7 +76,9 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
 
 export default function HomePage() {
   const { treatments, memberships, pages } = useSiteContent()
-  const featured = treatments.filter((t) => t.featured).slice(0, 3)
+  const marked = treatments.filter((t) => t.featured)
+  // Si el panel no marcó destacados, se muestra uno de cada categoría para no dejar la sección vacía.
+  const featured = (marked.length ? marked : Array.from(new Map(treatments.map((t) => [t.category, t])).values())).slice(0, 3)
   const hero = pages.home?.find((block) => block.key === 'hero')?.content
   return (
     <div className="page-enter" style={{ background: 'var(--ivory)' }}>
@@ -429,55 +425,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ─── TESTIMONIALS ─── */}
-      <section style={{ padding: '0 0 96px' }}>
-        <div style={{ padding: '0 20px', marginBottom: 24 }}>
-          <p style={{ fontFamily: 'var(--font-pinyon)', fontSize: 28, color: 'var(--taupe)' }}>
-            Experiencias que hablan por sí mismas.
-          </p>
-        </div>
-        <div style={{
-          display: 'flex', overflowX: 'auto', gap: 14,
-          padding: '0 20px 8px', scrollbarWidth: 'none',
-        }}>
-          {testimonials.map((t, i) => (
-            <div
-              key={i}
-              style={{
-                flexShrink: 0, width: 280,
-                background: i % 2 === 0 ? 'rgba(237,230,217,0.5)' : 'var(--espresso)',
-                border: i % 2 === 0 ? '1px solid rgba(201,160,140,0.13)' : 'none',
-                borderRadius: 18, padding: '24px 22px',
-              }}
-            >
-              <p style={{
-                fontFamily: 'var(--font-cormorant)',
-                fontSize: 18, fontStyle: 'italic',
-                color: i % 2 === 0 ? 'var(--espresso)' : '#FEFCF8',
-                lineHeight: 1.6, marginBottom: 16,
-              }}>
-                "{t.text}"
-              </p>
-              <p style={{
-                fontFamily: 'var(--font-montserrat)',
-                fontSize: 12, fontWeight: 600,
-                color: i % 2 === 0 ? 'var(--espresso)' : '#FEFCF8',
-              }}>
-                {t.name}
-              </p>
-              <p style={{
-                fontFamily: 'var(--font-montserrat)',
-                fontSize: 11,
-                color: i % 2 === 0 ? 'var(--taupe)' : 'rgba(201,160,140,0.75)',
-                marginTop: 2,
-              }}>
-                {t.role}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
-
       {/* ─── JOURNAL ─── */}
       <section style={{ padding: '0 20px 96px' }}>
         <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', marginBottom: 28 }}>
@@ -546,15 +493,15 @@ export default function HomePage() {
             fontSize: 'clamp(22px, 4vw, 30px)',
             color: 'var(--espresso)', fontWeight: 300,
           }}>
-            @lucienne.spa
+            Nuestros espacios
           </h2>
-          <a href="#" style={{
+          <a href="/galeria" style={{
             fontFamily: 'var(--font-montserrat)',
             fontSize: 11, color: 'var(--taupe)', textDecoration: 'none',
             letterSpacing: '0.08em', paddingBottom: 1,
             borderBottom: '1px solid rgba(140,122,107,0.3)',
           }}>
-            Síguenos
+            Ver galería
           </a>
         </div>
         <div className="insta-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 6 }}>
@@ -581,7 +528,7 @@ export default function HomePage() {
         </p>
         <p style={{
           fontFamily: 'var(--font-montserrat)',
-          fontSize: 12, color: 'rgba(250,245,240,0.4)',
+          fontSize: 13, color: 'rgba(250,245,240,0.78)',
           marginBottom: 32, lineHeight: 1.8,
         }}>
           Paseos del Pedregal, CDMX<br/>
@@ -596,7 +543,7 @@ export default function HomePage() {
           ].map(([label, href]) => (
             <a key={href} href={href} style={{
               fontFamily: 'var(--font-montserrat)',
-              fontSize: 11, color: 'rgba(250,245,240,0.45)',
+              fontSize: 13, color: 'rgba(250,245,240,0.8)',
               textDecoration: 'none', letterSpacing: '0.06em',
             }}>
               {label}

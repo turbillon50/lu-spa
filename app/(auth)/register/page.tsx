@@ -53,8 +53,10 @@ function ClerkRegisterForm() {
     setError('')
     setLoading(true)
     try {
-      await signUp.create({ emailAddress: email, password, firstName, lastName })
-      await signUp.verifications.sendEmailCode()
+      const { error: createError } = await signUp.create({ emailAddress: email.trim(), password, firstName, lastName })
+      if (createError) { setError(signUpErrorText(createError)); return }
+      const { error: sendError } = await signUp.verifications.sendEmailCode()
+      if (sendError) { setError(signUpErrorText(sendError)); return }
       setStep('verify')
     } catch (err: unknown) {
       const msg = (err as { errors?: { message: string }[] })?.errors?.[0]?.message
@@ -70,10 +72,14 @@ function ClerkRegisterForm() {
     setError('')
     setLoading(true)
     try {
-      await signUp.verifications.verifyEmailCode({ code })
+      const { error: verifyError } = await signUp.verifications.verifyEmailCode({ code })
+      if (verifyError) { setError(signUpErrorText(verifyError)); return }
       if (signUp.status === 'complete') {
-        await signUp.finalize()
+        const { error: finalizeError } = await signUp.finalize()
+        if (finalizeError) { setError(signUpErrorText(finalizeError)); return }
         router.replace('/home')
+      } else {
+        setError('Falta un dato para terminar tu cuenta. Intenta de nuevo o entra con Google.')
       }
     } catch (err: unknown) {
       const msg = (err as { errors?: { message: string }[] })?.errors?.[0]?.message
@@ -98,7 +104,7 @@ function ClerkRegisterForm() {
             placeholder="000000" autoFocus
           />
         </div>
-        {error && <p style={{ fontFamily: 'var(--font-montserrat)', fontSize: 12, color: '#C04040', marginBottom: 16 }}>{error}</p>}
+        {error && <p style={{ fontFamily: 'var(--font-montserrat)', fontSize: 13, color: '#A3392B', marginBottom: 16 }}>{error}</p>}
         <button type="submit" disabled={loading || code.length < 6} className="btn-primary" style={primaryBtnStyle(loading)}>
           {loading ? 'Verificando...' : 'Verificar y entrar'}
         </button>
@@ -138,7 +144,8 @@ function ClerkRegisterForm() {
           <label style={labelStyle}>Contraseña</label>
           <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required autoComplete="new-password" className="input-lucienne" style={inputStyle} placeholder="Mínimo 8 caracteres" />
         </div>
-        {error && <p style={{ fontFamily: 'var(--font-montserrat)', fontSize: 12, color: '#C04040', marginBottom: 16 }}>{error}</p>}
+        {error && <p style={{ fontFamily: 'var(--font-montserrat)', fontSize: 13, color: '#A3392B', marginBottom: 16 }}>{error}</p>}
+        <div id="clerk-captcha" style={{ marginBottom: 12 }} />
         <button type="submit" disabled={loading} className="btn-primary" style={primaryBtnStyle(loading)}>
           {loading ? 'Creando cuenta...' : 'Crear mi cuenta'}
         </button>
@@ -160,6 +167,18 @@ function AuthUnavailable() {
   )
 }
 
+function signUpErrorText(err: unknown) {
+  const e = err as { code?: string; message?: string; longMessage?: string; errors?: { code?: string; message?: string; longMessage?: string }[] } | null
+  const first = e?.errors?.[0] || e
+  const c = first?.code || ''
+  if (c.includes('identifier_exists')) return 'Ya existe una cuenta con ese correo. Inicia sesión.'
+  if (c.includes('password_pwned')) return 'Esa contraseña apareció en una filtración. Elige otra.'
+  if (c.includes('password_length') || c.includes('password_too_short')) return 'La contraseña debe tener al menos 8 caracteres.'
+  if (c.includes('code_incorrect')) return 'El código no es correcto. Revisa tu correo.'
+  if (c.includes('too_many') || c.includes('rate_limit')) return 'Demasiados intentos. Espera un minuto.'
+  return first?.longMessage || first?.message || 'No pudimos crear tu cuenta. Intenta de nuevo.'
+}
+
 const labelStyle: React.CSSProperties = {
   display: 'block', fontFamily: 'var(--font-montserrat)',
   fontSize: 11, letterSpacing: '0.12em', textTransform: 'uppercase',
@@ -169,8 +188,8 @@ const inputStyle: React.CSSProperties = {
   width: '100%', padding: '14px 16px', borderRadius: 12,
   border: '1px solid rgba(196,160,140,0.25)',
   background: 'rgba(255,255,255,0.6)',
-  fontFamily: 'var(--font-montserrat)', fontSize: 14,
-  color: 'var(--espresso)', outline: 'none', boxSizing: 'border-box',
+  fontFamily: 'var(--font-montserrat)', fontSize: 16,
+  color: 'var(--espresso)', boxSizing: 'border-box',
 }
 const primaryBtnStyle = (disabled: boolean): React.CSSProperties => ({
   width: '100%', padding: '15px', borderRadius: 28,

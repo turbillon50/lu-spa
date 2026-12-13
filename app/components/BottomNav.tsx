@@ -118,7 +118,7 @@ export function BottomNav() {
     >
       <div
         style={{
-          background: 'rgba(250,245,240,0.88)',
+          background: '#FAF5F0',
           backdropFilter: 'blur(24px) saturate(160%)',
           WebkitBackdropFilter: 'blur(24px) saturate(160%)',
           /* Specular highlight (top 1px), gold hairline below it, ambient shadow */
@@ -167,9 +167,9 @@ export function BottomNav() {
                   <IconCalendar />
                 </div>
                 <span style={{
-                  fontSize: 10, letterSpacing: '0.08em', textTransform: 'uppercase',
+                  fontSize: 11, letterSpacing: '0.04em', textTransform: 'uppercase',
                   fontFamily: 'var(--font-montserrat)',
-                  color: active ? '#2C1F17' : '#8C7A6B',
+                  color: active ? '#2C1F17' : '#6B524E',
                   fontWeight: 600,
                 }}>
                   {tab.label}
@@ -187,14 +187,14 @@ export function BottomNav() {
                 display: 'flex', flexDirection: 'column', alignItems: 'center',
                 gap: 4, padding: '6px 4px 4px', borderRadius: 12,
                 textDecoration: 'none', position: 'relative',
-                color: active ? '#2C1F17' : '#8C7A6B',
+                color: active ? '#2C1F17' : '#6B524E',
                 transition: 'color 0.2s var(--spring)',
               }}
               aria-current={active ? 'page' : undefined}
             >
               <tab.Icon active={active} />
               <span style={{
-                fontSize: 10, letterSpacing: '0.06em', textTransform: 'uppercase',
+                fontSize: 11, letterSpacing: '0.03em', textTransform: 'uppercase',
                 fontFamily: 'var(--font-montserrat)',
                 fontWeight: active ? 600 : 400,
               }}>

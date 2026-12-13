@@ -1,5 +1,5 @@
 import { createReservation, updateReservation } from '../actions'
-import { Badge, Card, EmptyState, formatMXN, PageHeader } from '../_components/AdminUI'
+import { Badge, Card, EmptyState, formatMXN, PageHeader, plural } from '../_components/AdminUI'
 import { getAgenda, getClients, getServices, getStaffAndRooms } from '../../lib/admin-data'
 
 export const dynamic = 'force-dynamic'
@@ -26,7 +26,7 @@ export default async function AgendaPage({ searchParams }: { searchParams?: { fe
       </details>
     </Card>
 
-    <Card title={new Intl.DateTimeFormat('es-MX', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'America/Mexico_City' }).format(new Date(`${date}T12:00:00-06:00`))} subtitle={`${agenda.length} citas registradas`} className="admin-agenda-card">
+    <Card title={new Intl.DateTimeFormat('es-MX', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'America/Mexico_City' }).format(new Date(`${date}T12:00:00-06:00`))} subtitle={`${plural(agenda.length, 'cita registrada', 'citas registradas')}`} className="admin-agenda-card">
       {agenda.length ? <div className="admin-list">{agenda.map((item) => <form action={updateReservation} className="admin-list-row admin-agenda-row" key={item.id}>
         <input type="hidden" name="id" value={item.id}/>
         <span className="admin-list-row__time">{item.hora}</span>

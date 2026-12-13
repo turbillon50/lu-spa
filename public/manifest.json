@@ -9,7 +9,11 @@
   "background_color": "#FAF5F0",
   "theme_color": "#C9A08C",
   "lang": "es",
-  "categories": ["lifestyle", "health", "beauty"],
+  "categories": [
+    "lifestyle",
+    "health",
+    "beauty"
+  ],
   "icons": [
     {
       "src": "/icon-192.png",
@@ -29,5 +33,6 @@
       "type": "image/png",
       "purpose": "maskable"
     }
-  ]
+  ],
+  "id": "/home"
 }
