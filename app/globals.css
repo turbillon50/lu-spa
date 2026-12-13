@@ -351,4 +351,5 @@
 }
 
 /* Barrido dic-2026: números rectos (Cormorant usa números de estilo antiguo) */
-body { font-variant-numeric: lining-nums; }
+body { font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; }
+.lu-admin { font-feature-settings: "lnum" 1; }
